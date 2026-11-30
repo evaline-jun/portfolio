@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;family=Archivo:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  :root { --wash: 1; --grotesk: 'Archivo', Helvetica, Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: #FFFFFF; color: #1F1D1B; }
+  a { color: #1F1D1B; text-decoration: none; }
+  a:hover { color: #C62507; }
+  @property --v { syntax: '<number>'; inherits: true; initial-value: 0; }
+  @keyframes lumen { 0%,100% { opacity: .25 } 50% { opacity: .9 } }
+  @keyframes twinkleStar { 0%,100% { opacity: .18; transform: scale(.85) } 50% { opacity: .95; transform: scale(1) } }
+</style>
+</helmet>
+
+<div style="position: relative; overflow: hidden; font-family: 'Archivo', Helvetica, Arial, sans-serif; color: #1F1D1B; min-height: 100svh; padding: 30px clamp(18px, 4.9vw, 70px) 32px; background-color: #FFFFFF; padding-bottom: 50px; padding-right: clamp(18px, 4.9vw, 400px); padding-left: clamp(18px, 4.9vw, 40px)" style-after="content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 8; opacity: .24; mix-blend-mode: multiply; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='x'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3'/%3E%3C/filter%3E%3Crect width='170' height='170' filter='url(%23x)' opacity='0.5'/%3E%3C/svg%3E&quot;)">
+
+  <!-- atmospheric washes, sparse -->
+  
+  
+
+  <!-- two tiny celestial marks -->
+
+  <!-- ============ MASTHEAD ============ -->
+  <header data-screen-label="Masthead" style="position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 24px; padding-bottom: 40px; padding-top: 30px">
+    <div style="display: flex; flex-direction: column; gap: 16px; max-width: 62ch">
+      <h1 style="font-family: var(--grotesk); font-weight: 500; line-height: .98; letter-spacing: -.02em; margin: 0; font-size: 42px">evaline jun</h1><div style="box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; justify-content: normal; align-items: normal"><p style="margin: 0; font-size: 13px; line-height: 1.45; letter-spacing: .04em; color: #4A463F; max-width: 460px;">I'm a product designer, based in Los Angeles <span style="color: #A29A8F;" style-after="content: var(--la-clock, '(12:00pm)');"></span>, with love <br>for crafting thoughtful experiences between technology and people.<br></p><p style="margin: 0; font-size: 13px; line-height: 1.45; letter-spacing: .04em; color: #4A463F; max-width: 460px;"><span style="letter-spacing: 0.52px;">Currently untangling checkout friction @ Crate &amp; Barrel.&nbsp;</span></p></div>
+      
+    </div>
+  </header>
+
+
+  <!-- ============ INDEX ============ -->
+  <section id="index" data-screen-label="Work index" style="position: relative; z-index: 4; padding-top: 14px;">
+    <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: #A29A8F; padding: 8px 0 8px; line-height: 1; padding-top: 20px; padding-bottom: 20px">
+      <nav aria-label="Primary" style="position: relative; display: flex; align-items: center; gap: 20px; font-family: 'Arial Narrow', 'Archivo Narrow', Arial, sans-serif; font-stretch: condensed; font-size: 10px; letter-spacing: .12em; text-transform: uppercase">
+        <span ref="{{ triRef }}" aria-hidden="true" style="position: absolute; left: 0; top: 50%; width: 6px; height: 7px; margin-top: -3.5px; color: #111111; pointer-events: none; will-change: transform;"><svg viewBox="0 0 6 7" width="6" height="7" style="display: block;"><path d="M0 0 L6 3.5 L0 7 Z" fill="currentColor"></path></svg></span>
+        <a href="#index" ref="{{ workRef }}" aria-current="{{ workCurrent }}" onClick="{{ showWork }}" style="display: flex; align-items: center; padding-left: 12px; color: {{ workColor }}; transition: color .2s ease;" style-hover="color: #C62507;"><span style="font-size: 11px; line-height: 1;">Work</span></a>
+        <a href="#index" ref="{{ playRef }}" aria-current="{{ playCurrent }}" onClick="{{ showPlay }}" style="display: flex; align-items: center; padding-left: 12px; color: {{ playColor }}; transition: color .2s ease;" style-hover="color: #C62507;"><span style="font-size: 11px; line-height: 1;">B-SIDES</span></a>
+        <a href="#index" ref="{{ aboutRef }}" aria-current="{{ aboutCurrent }}" onClick="{{ showAbout }}" style="display: flex; align-items: center; padding-left: 12px; color: {{ aboutColor }}; transition: color .2s ease;" style-hover="color: #C62507;"><span style="font-size: 11px; line-height: 1;">About</span></a>
+      </nav>
+      
+    </div>
+
+    <div ref="{{ viewRef }}" style="will-change: opacity, transform;">
+    <sc-if value="{{ isWork }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 20px; border-top: 1px solid #DEDEDE; padding: 36px 0 62px">
+      <div style="display: flex; gap: 24px; align-items: flex-start;">
+        <a href="#index" style="flex: 4.5 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; color: inherit; --h: #1F1D1B; --v: 0; transition: --v .28s cubic-bezier(.22,1,.36,1), flex-grow .45s cubic-bezier(.22,1,.36,1);" style-hover="flex-grow: 5.3; --h: #C62507; --v: 1; color: inherit;">
+          <div style="position: relative; min-width: 0; width: 100%; height: 360px; border-radius: 10px; background-color: #F4EEEE">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="project-2" placeholder="Order Summary image" mask="inset(0 round 10px)" style="display: block; width: 100%; height: 100%;" hint-size="100%,100%"></x-import>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 28px; opacity: var(--v); transform: translateY(calc((1 - var(--v)) * 6px));">
+            <span style="color: #1F1D1B; font-family: var(--grotesk); font-weight: 500; font-size: 16px; letter-spacing: -.02em;">Reducing checkout abandonment&nbsp;</span>
+          </div>
+        </a>
+        <a href="#index" style="flex: 5.5 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; color: inherit; --h: #1F1D1B; --v: 0; transition: --v .28s cubic-bezier(.22,1,.36,1), flex-grow .45s cubic-bezier(.22,1,.36,1);" style-hover="flex-grow: 6.3; --h: #C62507; --v: 1; color: inherit;">
+          <div style="position: relative; min-width: 0; width: 100%; height: 360px; border-radius: 10px; background-color: #F0EEF5;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="project-3" placeholder="Gift Registry NLA Replacement image" mask="inset(0 round 10px)" style="display: block; width: 100%; height: 100%;" hint-size="100%,100%"></x-import>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 28px; opacity: var(--v); transform: translateY(calc((1 - var(--v)) * 6px));">
+            <span style="color: #1F1D1B; font-family: var(--grotesk); font-weight: 500; font-size: 16px; letter-spacing: -.02em;">Credit card rewards system&nbsp;</span>
+          </div>
+        </a>
+      </div>
+      <div style="display: flex; gap: 24px; align-items: flex-start;">
+        <a href="#index" style="flex: 5.5 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; color: inherit; --h: #1F1D1B; --v: 0; transition: --v .28s cubic-bezier(.22,1,.36,1), flex-grow .45s cubic-bezier(.22,1,.36,1);" style-hover="flex-grow: 6.3; --h: #C62507; --v: 1; color: inherit;">
+          <div style="position: relative; min-width: 0; width: 100%; height: 360px; border-radius: 10px; background-color: #EEF2F5;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="project-1" placeholder="Credit Card Rewards image" mask="inset(0 round 10px)" style="display: block; width: 100%; height: 100%;" hint-size="100%,100%"></x-import>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 28px; opacity: var(--v); transform: translateY(calc((1 - var(--v)) * 6px));">
+            <span style="color: #1F1D1B; font-family: var(--grotesk); font-weight: 500; font-size: 16px; letter-spacing: -.02em;">Providing alternatives to discontinued Registry products</span>
+          </div>
+        </a>
+        <a href="#index" style="flex: 4.5 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; color: inherit; --h: #1F1D1B; --v: 0; transition: --v .28s cubic-bezier(.22,1,.36,1), flex-grow .45s cubic-bezier(.22,1,.36,1);" style-hover="flex-grow: 5.3; --h: #C62507; --v: 1; color: inherit;">
+          <div style="position: relative; min-width: 0; width: 100%; height: 360px; border-radius: 10px; background-color: #F5F1E6;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="project-4" placeholder="Paying with 2 Credit Cards image" mask="inset(0 round 10px)" style="display: block; width: 100%; height: 100%;" hint-size="100%,100%"></x-import>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 28px; opacity: var(--v); transform: translateY(calc((1 - var(--v)) * 6px));">
+            <span style="color: #1F1D1B; font-family: var(--grotesk); font-weight: 500; font-size: 16px; letter-spacing: -.02em;">Photodump jar</span>
+          </div>
+        </a>
+      </div>
+      <div style="display: flex; gap: 24px; align-items: flex-start;">
+        <a href="#index" style="flex: 4.5 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; color: inherit; --h: #1F1D1B; --v: 0; transition: --v .28s cubic-bezier(.22,1,.36,1), flex-grow .45s cubic-bezier(.22,1,.36,1);" style-hover="flex-grow: 5.3; --h: #C62507; --v: 1; color: inherit;">
+          <div style="position: relative; min-width: 0; width: 100%; height: 360px; border-radius: 10px; background-color: #EEF0F4;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="project-5" placeholder="Design System Refresh image" mask="inset(0 round 10px)" style="display: block; width: 100%; height: 100%;" hint-size="100%,100%"></x-import>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 28px; opacity: var(--v); transform: translateY(calc((1 - var(--v)) * 6px));">
+            <span style="color: #1F1D1B; font-family: var(--grotesk); font-weight: 500; font-size: 16px; letter-spacing: -.02em;">Film Studio</span>
+          </div>
+        </a>
+        <a href="#index" style="flex: 5.5 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; color: inherit; --h: #1F1D1B; --v: 0; transition: --v .28s cubic-bezier(.22,1,.36,1), flex-grow .45s cubic-bezier(.22,1,.36,1);" style-hover="flex-grow: 6.3; --h: #C62507; --v: 1; color: inherit;">
+          <div style="position: relative; min-width: 0; width: 100%; height: 360px; border-radius: 10px; background-color: #F2EFEA;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="project-6" placeholder="Experiments image" mask="inset(0 round 10px)" style="display: block; width: 100%; height: 100%;" hint-size="100%,100%"></x-import>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 28px; opacity: var(--v); transform: translateY(calc((1 - var(--v)) * 6px));">
+            <span style="color: #1F1D1B; font-family: var(--grotesk); font-weight: 500; font-size: 16px; letter-spacing: -.02em;">Experiments !!</span>
+          </div>
+        </a>
+      </div>
+    </div>
+    </sc-if>
+    <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="About" style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(32px, 5vw, 72px); border-top: 1px solid #DEDEDE; padding: 36px 0 56px; padding-bottom: 30px">
+        <div style="display: flex; flex-direction: column; gap: clamp(28px, 4vh, 40px); min-width: 0; flex: 1 1 300px; max-width: 460px;">
+          <div style="width: 100%; aspect-ratio: 4 / 5; background: #F4F4F2;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="about-portrait" placeholder="Portrait photo" style="display: block; width: 100%; height: 100%;" hint-size="100%,100%"></x-import>
+          </div>
+          
+        </div>
+        <div style="display: flex; flex-direction: column; gap: clamp(32px, 5vh, 48px); min-width: 0; flex: 2 1 420px;">
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px;"><span style="font-family: 'Arial Narrow', 'Archivo Narrow', Arial, sans-serif; font-stretch: condensed; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #111111;">BIO</span></div>
+            <p style="margin: 0; font-size: 13px; line-height: 1.5; letter-spacing: .01em; color: #57534B; max-width: 58ch; text-wrap: pretty;">A product designer fascinated by how people think &amp; act. My background in <strong style="font-weight: 600; color: #111111;">Human-centered Design</strong> puts behavior at the heart of my work, and a curiosity for how far design &amp; tech can push each other is what keeps me building.</p>
+            
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px;"><span style="font-family: 'Arial Narrow', 'Archivo Narrow', Arial, sans-serif; font-stretch: condensed; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #111111;">Work</span></div>
+            <div style="display: flex; flex-direction: column;">
+            <div style="display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: baseline; gap: 10px; padding: 3px 0;">
+              <span style="width: 8px; height: 8px; background: #111111; align-self: center;"></span>
+              <span style="font-size: 13px; letter-spacing: .01em; color: #111111;">Crate &amp; Barrel<span style="color: #A29A8F;">, Digital Product Designer</span></span>
+              
+            </div><div style="display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: baseline; gap: 10px; padding: 3px 0;">
+              <span style="width: 8px; height: 8px; background: #111111; align-self: center;"></span>
+              <span style="font-size: 13px; letter-spacing: .01em; color: #111111;">Crate &amp; Barrel<span style="color: #A29A8F;">, Digital Product Design Intern</span></span>
+              
+            </div>
+            <div style="display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: baseline; gap: 10px; padding: 3px 0;">
+              <span style="width: 8px; height: 8px; background: #8E9BC4; align-self: center;"></span>
+              <span style="font-size: 13px; letter-spacing: .01em; color: #111111;">Innovative Design<span style="color: rgb(162, 154, 143);">, UX/UI Designer</span></span>
+              
+            </div>
+            <div style="display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: baseline; gap: 10px; padding: 3px 0;">
+              <span style="width: 8px; height: 8px; background: #D9B5AE; align-self: center;"></span>
+              <span style="font-size: 13px; letter-spacing: .01em; color: #111111;">Berkeley Skydeck<span style="color: rgb(162, 154, 143);">, UX/UI Design Intern</span></span>
+              
+            </div>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px;"><span style="font-family: 'Arial Narrow', 'Archivo Narrow', Arial, sans-serif; font-stretch: condensed; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #111111;">EDUCATION</span></div>
+            <div style="display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: baseline; gap: 10px; padding: 3px 0;">
+              <span style="width: 8px; height: 8px; background: rgb(228, 222, 211); align-self: center;"></span>
+              <span style="font-size: 13px; letter-spacing: 0.01em; color: rgb(17, 17, 17);">UC Berkeley<span style="color: rgb(162, 154, 143);">, B.A. Cognitive Science</span></span>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isPlay }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Play" style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid #DEDEDE; padding: 32px 0 96px;">
+        <span style="font-family: var(--grotesk); font-weight: 500; font-size: clamp(16px, 1.7vw, 23px); letter-spacing: -.02em; color: #1F1D1B;">Experiments !!</span>
+        <p style="margin: 0; max-width: 46ch; font-size: 13px; line-height: 1.4; letter-spacing: .04em; color: #57534B; text-wrap: pretty;">Side projects, prototypes, and small studies in interaction and form.</p>
+      </div>
+    </sc-if>
+    </div>
+  </section>
+
+  <footer data-screen-label="Footer" style="position: relative; z-index: 4; display: flex; flex-direction: column; gap: 40px; margin-top: 35px; padding-top: 32px; border-top: 1px solid #DEDEDE">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px;">
+      <div style="display: flex; flex-direction: column; gap: 14px; max-width: 460px;">
+        <span style="display: flex; align-items: center; gap: 8px; font-family: 'Arial Narrow', 'Archivo Narrow', Arial, sans-serif; font-stretch: condensed; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #A29A8F;"><span aria-hidden="true" style="color: #111111; font-size: 12px;">✦</span>Say hello</span>
+        <p style="margin: 0; font-size: 13px; line-height: 1.45; letter-spacing: .04em; color: #4A463F; text-wrap: pretty;">Thanks for stopping by. Until our paths cross again.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font-size: 13px; letter-spacing: .04em;">
+        <a href="#" style="display: flex; align-items: center; color: #111111; text-decoration: underline; text-decoration-color: #D9D4CC; text-underline-offset: 3px;" style-hover="color: #C62507;">CV</a>
+        <a href="#" style="display: flex; align-items: center; color: #111111; text-decoration: underline; text-decoration-color: #D9D4CC; text-underline-offset: 3px;" style-hover="color: #C62507;">LinkedIn</a>
+        <a href="mailto:hello@yourname.com" style="display: flex; align-items: center; color: #111111; text-decoration: underline; text-decoration-color: #D9D4CC; text-underline-offset: 3px;" style-hover="color: #C62507;">Email</a>
+      </div>
+    </div>
+    
+  </footer>
+
+  <!-- ============ EXPERIENCE ============ -->
+  
+
+</div>
+
+  <!-- ============ FOOTER ============ -->
+  
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;washIntensity&quot;: {&quot;editor&quot;: &quot;range&quot;, &quot;min&quot;: 0, &quot;max&quot;: 1.4, &quot;step&quot;: 0.1, &quot;default&quot;: 1, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Watercolor&quot;},
+  &quot;navMotion&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;Glide&quot;, &quot;Spring&quot;, &quot;Hop&quot;, &quot;Roll&quot;, &quot;Stretch&quot;, &quot;Blink&quot;], &quot;default&quot;: &quot;Glide&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Nav&quot;}
+}">
+class Component extends DCLogic {
+  state = { now: new Date(), view: 'work' };
+  viewRef = React.createRef(); triRef = React.createRef(); workRef = React.createRef(); aboutRef = React.createRef(); playRef = React.createRef();
+  triX(v) { const el = (v === 'about' ? this.aboutRef : v === 'play' ? this.playRef : this.workRef).current; return el ? el.offsetLeft : 0; }
+  placeTri() { const t = this.triRef.current; if (t) t.style.transform = 'translateX(' + this.triX(this.state.view) + 'px)'; }
+  moveTri(from, to) {
+    const t = this.triRef.current; if (!t) return;
+    const a = this.triX(from), b = this.triX(to), m = (a + b) / 2, X = (x, extra = '') => 'translateX(' + x + 'px)' + extra;
+    const mode = this.props.navMotion ?? 'Glide';
+    const K = {
+      Glide:  [[{ transform: X(a) }, { transform: X(b) }], { duration: 420, easing: 'cubic-bezier(.65,0,.35,1)' }],
+      Spring: [[{ transform: X(a) }, { transform: X(b) }], { duration: 620, easing: 'cubic-bezier(.34,1.7,.5,1)' }],
+      Hop:    [[{ transform: X(a, ' translateY(0)') }, { transform: X(m, ' translateY(-9px)'), easing: 'cubic-bezier(.2,.7,.4,1)' }, { transform: X(b, ' translateY(0)'), easing: 'cubic-bezier(.6,0,.8,.3)' }], { duration: 460 }],
+      Roll:   [[{ transform: X(a, ' rotate(0deg)') }, { transform: X(b, ' rotate(360deg)') }], { duration: 640, easing: 'cubic-bezier(.65,0,.35,1)' }],
+      Stretch:[[{ transform: X(a, ' scaleX(1)'), transformOrigin: '0 50%' }, { transform: X(m, ' scaleX(3.2)'), transformOrigin: '50% 50%', offset: .5 }, { transform: X(b, ' scaleX(1)'), transformOrigin: '100% 50%' }], { duration: 440, easing: 'cubic-bezier(.65,0,.35,1)' }],
+      Blink:  [[{ transform: X(a, ' scale(1)'), opacity: 1 }, { transform: X(a, ' scale(.2)'), opacity: 0, offset: .45 }, { transform: X(b, ' scale(.2)'), opacity: 0, offset: .55 }, { transform: X(b, ' scale(1)'), opacity: 1 }], { duration: 380, easing: 'ease-in-out' }]
+    };
+    const [frames, opts] = K[mode] || K.Glide;
+    t.style.transform = X(b);
+    if (this.anim) this.anim.cancel();
+    this.anim = t.animate(frames, opts);
+  }
+  componentDidMount() {
+    this.lastView = this.state.view;
+    this.placeTri();
+    if (document.fonts) document.fonts.ready.then(() => this.placeTri());
+    this.onResize = () => this.placeTri(); window.addEventListener('resize', this.onResize);
+    this.sync();
+    this.timer = setInterval(() => this.setState({ now: new Date() }), 15000);
+  }
+  componentWillUnmount() { clearInterval(this.timer); window.removeEventListener('resize', this.onResize); }
+  componentDidUpdate() { const v = this.state.view; if (this.lastView !== undefined && this.lastView !== v && !this.triMoved) this.moveTri(this.lastView, v); this.triMoved = false; this.lastView = v; this.sync(); }
+  sync() {
+    document.documentElement.style.setProperty('--wash', String(this.props.washIntensity ?? 1));
+    const t = this.state.now.toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit', hour12: true });
+    const clock = '(' + t.toLowerCase().replace(/\s/g, '') + ')';
+    document.documentElement.style.setProperty('--la-clock', JSON.stringify(clock));
+  }
+  renderVals() {
+    const now = this.state.now;
+    const t = now.toLocaleTimeString('en-US', {
+      timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit', hour12: true
+    });
+    const h = Number(now.toLocaleString('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', hour12: false }));
+    const glyph = h < 6 ? '☾' : h < 9 ? '☀' : h < 18 ? '☀' : h < 21 ? '☀' : '☾';
+    const go = v => e => {
+      e.preventDefault();
+      if (v === this.state.view || this.switching) return;
+      const el = this.viewRef.current;
+      if (!el || !el.animate) return this.setState({ view: v });
+      this.switching = true;
+      this.moveTri(this.state.view, v); this.triMoved = true;
+      const out = el.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-6px)' }], { duration: 180, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+      out.onfinish = () => this.setState({ view: v }, () => {
+        out.cancel();
+        el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' });
+        this.switching = false;
+      });
+    };
+    const v0 = this.state.view, w = v0 === 'work', ab = v0 === 'about', pl = v0 === 'play';
+    return { viewRef: this.viewRef, triRef: this.triRef, workRef: this.workRef, aboutRef: this.aboutRef, playRef: this.playRef, workColor: w ? '#111111' : '#A29A8F', aboutColor: ab ? '#111111' : '#A29A8F', playColor: pl ? '#111111' : '#A29A8F', workCurrent: w ? 'page' : undefined, aboutCurrent: ab ? 'page' : undefined, playCurrent: pl ? 'page' : undefined, isPlay: pl, showPlay: go('play'), isWork: this.state.view === 'work', isAbout: this.state.view === 'about', showWork: go('work'), showAbout: go('about'), laTime: 'Los Angeles — ' + t.toLowerCase(), laGlyph: glyph, laClock: '(' + t.toLowerCase().replace(/\s/g, '') + ')' };
+  }
+}
+
+</script>
+</body>
+</html>
