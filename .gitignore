@@ -1,0 +1,11 @@
+# Kept on this Mac only
+uploads/
+.DS_Store
+node_modules/
+
+# Design explorations and export files (not part of the site)
+/*.dc.html
+!/Condensed Grid Alternating.dc.html
+/sticker-*.png
+/README.md
+/compat.json
